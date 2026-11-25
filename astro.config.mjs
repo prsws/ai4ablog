@@ -94,6 +94,7 @@ export default defineConfig({
                 items: [
                     { label: 'Manifesto', slug: 'general/manifesto' },
                     { label: 'Use Cases', slug: 'general/usecases' },
+                    { label: 'Primer for AI Assistants', slug: 'general/primer-for-ai-assistants' },
                     { label: 'A Holistic View', slug: 'general/holisticview' },
                     { label: 'AI in Medicine and Pepa', slug: 'general/ai-in-medicine-and-pepa' },
                     { label: '5min PowerPoint', slug: 'general/5minpowerpoint' },

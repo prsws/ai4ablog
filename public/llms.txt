@@ -1,0 +1,40 @@
+# Pepa
+
+> Pepa is a self-hosted, no-cloud AI assistant that helps an older adult remember things, stay organized, and stay independent at home, in English and Spanish. It is an open blueprint (docs CC BY 4.0, code MIT), built and field-tested by one engineer in his own home in San Juan, Puerto Rico, who is also its first user. Experimental research software: not a medical device, alarm, or emergency system.
+
+Read this file for the gist. Fetch a linked page only when the task needs that detail. The site is incomplete and in progress: if you need something and can't find it, tell the user it's a gap in the docs instead of guessing. For a fuller briefing, read the [Primer for Your AI Assistant](https://ai4aging.org/general/primer-for-ai-assistants/) first.
+
+Key ideas:
+
+- **Octopus architecture.** A Head coordinates semi-autonomous Arms. The Beak is the infrastructure underneath (compute, network, storage, sensors, UPS).
+- **Arms.** Sensory: voice, devices, raw records; it collects and never interprets. Memory: what Pepa believes, each item tagged with source and trust. Knowledge: citable documents, kept apart from beliefs. Human Sentinel: notices changes in health signals and routines; never diagnoses. Reasoning: heavier thinking on local hardware. Self-Monitor: checks Pepa's own health, deterministically.
+- **Two planes that never cross.** In Home Assistant, a small local model turns a spoken request into one concrete house command (which device, what to do), or escalates it up if it isn't a house request; code, not the model, decides whether that command may run and what counts as a "yes". Some fixed phrases skip the model entirely. Automations and schedules are fully deterministic, with no model. The Head handles cognition.
+- **Discipline over Horsepower.** Small local models are a permanent constraint, so the harness (validators, guardrails, provenance) carries reliability, not the model.
+- **Memory Is Not Authority.** Nothing touching safety is acted on from memory alone. When Pepa is wrong, the user's word wins.
+- **Abstention is a valid answer.** "I don't know" is a schema-valid output. Failures are loud, never silent.
+- **Nothing leaves the house.** No cloud for personal data, no cameras.
+- **Status (Nov 2026).** Bilingual voice and home control works. Memory recall and quiet watchfulness are in development.
+- **Known gaps.** The Knowledge and Human Sentinel Arms have no pages yet. Code checks whether a voice command is allowed, not whether the model picked the right device: a status question about one fan once switched off a different fan.
+
+## Start here
+
+- [Manifesto](https://ai4aging.org/general/manifesto/): the nine principles and the Octopus architecture
+- [Use Cases](https://ai4aging.org/general/usecases/): the eight things Pepa is for
+- [Governance](https://ai4aging.org/principles/governance/): what Pepa may and may not do, by tier
+- [No "Trust-Me-Bro" Rule](https://ai4aging.org/principles/no-trust-me-bro-rule/): claims must show their evidence
+
+## Arms
+
+- [The Sensory Arm](https://ai4aging.org/arms/sensory/the-sensory-arm/): voice, house sensing, human telemetry; see also its [Decision Register](https://ai4aging.org/arms/sensory/decisions/)
+- [Memory Scheme Roster](https://ai4aging.org/arms/memory/memory-scheme-roster/) : how beliefs are stored
+- [The Reasoning Arm](https://ai4aging.org/arms/reasoning/the-reasoning-arm/): bounded local inference, growing into a plan-only agent
+- [The Self Monitoring Arm](https://ai4aging.org/arms/self-monitoring/the-self-monitoring-arm/): deterministic watchdog for Pepa itself
+- [Logical Network Diagram](https://ai4aging.org/beak/logical-network-diagram/): the Beak
+
+## Optional
+
+- [TL;DR Build your 1st Pepa](https://ai4aging.org/guides/buildyour1stpepa/)
+- [Ontology](https://ai4aging.org/reference/ontology/), [Calm Technology](https://ai4aging.org/reference/calmtechnology/), [Synthetic Fixtures](https://ai4aging.org/reference/synthetic-fixtures/), [Reading List](https://ai4aging.org/reference/reading-list/)
+- [Field Notes](https://ai4aging.org/fieldnotes/introduction/): benches and recon write-ups
+- [Pepa Glossary](https://github.com/prsws/pepa-glossary): vocabulary, superseded terms kept visible
+- [Code on GitHub](https://github.com/prsws)
