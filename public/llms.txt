@@ -26,7 +26,7 @@ Key ideas:
 ## Arms
 
 - [The Sensory Arm](https://ai4aging.org/arms/sensory/the-sensory-arm/): voice, house sensing, human telemetry; see also its [Decision Register](https://ai4aging.org/arms/sensory/decisions/)
-- [Memory Scheme Roster](https://ai4aging.org/arms/memory/memory-scheme-roster/) : how beliefs are stored
+- [Memory Scheme Roster](https://ai4aging.org/arms/memory/memory-scheme-roster/): how beliefs are stored
 - [The Reasoning Arm](https://ai4aging.org/arms/reasoning/the-reasoning-arm/): bounded local inference, growing into a plan-only agent
 - [The Self Monitoring Arm](https://ai4aging.org/arms/self-monitoring/the-self-monitoring-arm/): deterministic watchdog for Pepa itself
 - [Logical Network Diagram](https://ai4aging.org/beak/logical-network-diagram/): the Beak

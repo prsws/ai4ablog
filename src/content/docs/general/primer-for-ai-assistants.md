@@ -1,8 +1,8 @@
 ---
 title: Primer for Your AI Assistant
-description: A short context block to paste into our AI assistant so it understands Pepa before you ask it anything.
+description: A short context block to paste into your AI assistant so it understands Pepa before you ask it anything.
 template: doc
-lastUpdated: 2026-10-27
+lastUpdated: 2026-11-25
 sidebar:
   badge:
     text: New
@@ -78,7 +78,6 @@ What it may do          /principles/governance/
 Evidence rule           /principles/no-trust-me-bro-rule/
 Voice, devices          /arms/sensory/the-sensory-arm/
 Sensory decisions       /arms/sensory/decisions/
-How memory is stored    /arms/memory/memoriesdb_schema_documentation/
 Reasoning, planning     /arms/reasoning/the-reasoning-arm/
 Pepa watching itself    /arms/self-monitoring/the-self-monitoring-arm/
 Hardware, network       /beak/logical-network-diagram/
