@@ -7,6 +7,7 @@ import starlightPageActions from "starlight-page-actions";
 import starlightBlog from 'starlight-blog';
 import rehypeExternalLinks from 'rehype-external-links';
 import archify from 'astro-archify';
+import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 
 import mdx from '@astrojs/mdx';
@@ -24,7 +25,9 @@ export default defineConfig({
     ],
     integrations: [
         sitemap({ filter: (page) => !page.endsWith('.md') }),
-        archify(),
+        // rendererRoot: local wrapper that swaps Archify's Google Fonts for our
+        // self-hosted IBM Plex Mono — see archify-local/wrap.mjs
+        archify({ rendererRoot: fileURLToPath(new URL('./archify-local/', import.meta.url)) }),
         starlight({
 		    plugins: [
                 starlightBlog({
