@@ -27,6 +27,11 @@ You need a stable home network.
 **Minimum:** Internet + WiFi<br />
 **Recommended:** wired backbone with VLANs
 
+```archify file="../../../assets/diagrams/step0-foundation-network.architecture.json"
+```
+
+_Diagram: AI Generated · Human Curated._
+
 | Layer | Requirement                                                 | Our choice                                                             | Budget start                                                                                |
 |---|-------------------------------------------------------------|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
 | Wired backbone | ≥1 Gb/s; 2.5 Gb/s preferred; 10G not needed                 | 2.5 Gb/s                                                               | 1 Gb/s                                                                                      |

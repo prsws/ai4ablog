@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Pepa Step 0 — Foundation Network",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Wireless"
+        },
+        "backend": {
+          "label": "Pepa hosts"
+        },
+        "security": {
+          "label": "Router / firewall"
+        },
+        "messagebus": {
+          "label": "Switching"
+        },
+        "external": {
+          "label": "Outside"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "internet",
+      "type": "external",
+      "label": "Internet",
+      "sublabel": "ISP uplink",
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "router",
+      "type": "security",
+      "label": "OPNsense",
+      "sublabel": "Protectli Vault V1610",
+      "pos": [
+        260,
+        300
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "tag": "true L3 · inter-VLAN"
+    },
+    {
+      "id": "backbone",
+      "type": "messagebus",
+      "label": "Wired backbone",
+      "sublabel": "2.5 Gb/s switches",
+      "pos": [
+        500,
+        300
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "iot-radios",
+      "type": "frontend",
+      "label": "Other IoT Radios",
+      "sublabel": "Zigbee · Dirigera Matter",
+      "pos": [
+        500,
+        120
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "hosts",
+      "type": "backend",
+      "label": "Wired hosts",
+      "sublabel": "Pepa nodes",
+      "pos": [
+        500,
+        480
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "aps",
+      "type": "frontend",
+      "label": "WiFi APs",
+      "sublabel": "2× GWN7664 / GWN7662",
+      "pos": [
+        740,
+        300
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "ssid-main",
+      "type": "frontend",
+      "label": "SSID main",
+      "sublabel": "trusted VLAN",
+      "pos": [
+        990,
+        120
+      ],
+      "size": [
+        140,
+        56
+      ]
+    },
+    {
+      "id": "ssid-guest",
+      "type": "frontend",
+      "label": "SSID guest",
+      "sublabel": "isolated VLAN",
+      "pos": [
+        990,
+        240
+      ],
+      "size": [
+        140,
+        56
+      ]
+    },
+    {
+      "id": "ssid-iot",
+      "type": "frontend",
+      "label": "SSID IoT",
+      "sublabel": "2.4 GHz VLAN",
+      "pos": [
+        990,
+        360
+      ],
+      "size": [
+        140,
+        56
+      ]
+    },
+    {
+      "id": "ssid-cameras",
+      "type": "frontend",
+      "label": "SSID cameras",
+      "sublabel": "camera VLAN",
+      "pos": [
+        990,
+        480
+      ],
+      "size": [
+        140,
+        56
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Home LAN · VLAN-segmented",
+      "wraps": [
+        "router",
+        "backbone",
+        "iot-radios",
+        "hosts",
+        "aps",
+        "ssid-main",
+        "ssid-guest",
+        "ssid-iot",
+        "ssid-cameras"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "wan",
+      "from": "internet",
+      "to": "router",
+      "label": "WAN",
+      "variant": "emphasis"
+    },
+    {
+      "id": "router-trunk",
+      "from": "router",
+      "to": "backbone",
+      "label": "VLAN trunk",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ap-trunk",
+      "from": "backbone",
+      "to": "aps",
+      "label": "PoE + trunk",
+      "variant": "emphasis"
+    },
+    {
+      "id": "iot-link",
+      "from": "backbone",
+      "to": "iot-radios",
+      "label": "IoT VLAN",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "host-link",
+      "from": "backbone",
+      "to": "hosts",
+      "label": "≥1 GbE",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "ap-main",
+      "from": "aps",
+      "to": "ssid-main"
+    },
+    {
+      "id": "ap-guest",
+      "from": "aps",
+      "to": "ssid-guest"
+    },
+    {
+      "id": "ap-iot",
+      "from": "aps",
+      "to": "ssid-iot"
+    },
+    {
+      "id": "ap-cameras",
+      "from": "aps",
+      "to": "ssid-cameras"
+    }
+  ]
+}
