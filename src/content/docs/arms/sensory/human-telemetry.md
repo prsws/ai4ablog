@@ -5,9 +5,6 @@ template: doc
 sidebar:
   label: Human Telemetry
   order: 3
-  badge:
-    text: New
-    variant: tip
 draft: false
 ---
 <span class="a4a-badge ai-generated">AI Generated</span>

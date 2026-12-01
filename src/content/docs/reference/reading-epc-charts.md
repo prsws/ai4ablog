@@ -5,9 +5,6 @@ template: doc
 lastUpdated: 2026-10-29
 sidebar:
   label: Reading EPC Charts
-  badge:
-    text: New
-    variant: tip
 draft: false
 ---
 

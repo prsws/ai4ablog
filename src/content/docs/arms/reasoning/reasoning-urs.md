@@ -6,9 +6,6 @@ lastUpdated: 2026-11-03
 sidebar:
   label: Requirement Specs
   order: 1
-  badge:
-    text: New
-    variant: tip
 draft: false
 ---
 

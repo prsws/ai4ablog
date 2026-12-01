@@ -6,9 +6,6 @@ lastUpdated: 2026-11-15
 sidebar:
   label: The Self Monitoring Arm
   order: 0
-  badge:
-    text: New
-    variant: tip
 draft: false
 ---
 <span class="a4a-badge ai-generated">AI Generated</span>

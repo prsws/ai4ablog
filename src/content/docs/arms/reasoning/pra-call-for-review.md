@@ -6,9 +6,6 @@ lastUpdated: 2026-11-03
 sidebar:
   label: Pending Review
   order: 2
-  badge:
-    text: New
-    variant: tip
 draft: false
 ---
 

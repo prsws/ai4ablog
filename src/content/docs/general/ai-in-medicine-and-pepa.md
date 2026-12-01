@@ -6,9 +6,6 @@ lastUpdated: 2026-09-16
 tableOfContents: false
 sidebar:
   label: Pepa and AI in Medicine
-  badge:
-    text: New
-    variant: tip
 draft: false
 ---
 <span class="a4a-badge ai-assisted">AI Assisted</span>

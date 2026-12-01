@@ -4,9 +4,6 @@ description: How Pepa's Sensory Arm evolved — the voice and Home Assistant int
 template: doc
 sidebar:
   label: PSA Version History
-  badge:
-    text: Upd
-    variant: caution
 draft: false
 ---
 <p>
