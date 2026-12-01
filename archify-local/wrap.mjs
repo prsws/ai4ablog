@@ -8,6 +8,8 @@
 //   1. removes the Google Fonts <link> tags,
 //   2. swaps JetBrains Mono for the site's own IBM Plex Mono,
 //   3. embeds IBM Plex Mono (latin, 400–700) from @fontsource/ibm-plex-mono.
+// It also switches on Archify's embed mode when the diagram is shown inside
+// a page, so the frame fits the diagram instead of growing to 4000 px.
 // The diagram then contacts no one but this site. Works in `astro dev` and
 // `astro build`, because both go through the renderer.
 //
@@ -47,7 +49,15 @@ function localizeFonts(html) {
       `src:url(data:font/woff2;base64,${b64}) format('woff2');}`;
   }).join('\n');
 
-  return out.replace('</head>', `<style id="pepa-local-fonts">\n${faces}\n</style>\n</head>`);
+  if (out.split('<head>').length !== 2) fail('expected exactly one <head> in the diagram file');
+
+  return out
+    .replace('</head>', `<style id="pepa-local-fonts">\n${faces}\n</style>\n</head>`)
+    // Inside a page (an iframe), switch on Archify's embed mode: it fits the
+    // diagram to the frame and hides the viewer's buttons. Without it the
+    // frame keeps growing to astro-archify's 4000 px cap. "Open full view"
+    // isn't framed, so it keeps the full viewer.
+    .replace('<head>', "<head>\n<script>if (window.self !== window.top) document.documentElement.setAttribute('data-embed', 'true');</script>");
 }
 
 export function run(type) {

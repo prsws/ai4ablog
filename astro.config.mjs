@@ -68,7 +68,6 @@ export default defineConfig({
 		        }),
 		        starlightScrollToTop(),
             starlightPageActions({
-              baseUrl: "https://starlight-page-actions.dlcastillop.com",
               share: false,
             }),
 		    ],
