@@ -4,10 +4,6 @@ description: Build a minimal working Pepa — the hardware, the software, and th
 template: doc
 topic: guides
 lastUpdated: 2026-10-27
-sidebar:
-  badge:
-    text: Upd
-    variant: caution
 draft: false
 ---
 <span class="a4a-badge ai-assisted">AI Assisted</span>&nbsp;
@@ -26,6 +22,11 @@ You need a stable home network.
 
 **Minimum:** Internet + WiFi<br />
 **Recommended:** wired backbone with VLANs
+
+```archify file="../../../assets/diagrams/step0-foundation-network.architecture.json"
+```
+
+_Diagram: AI Generated · Human Curated._
 
 | Layer | Requirement                                                 | Our choice                                                             | Budget start                                                                                |
 |---|-------------------------------------------------------------|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|

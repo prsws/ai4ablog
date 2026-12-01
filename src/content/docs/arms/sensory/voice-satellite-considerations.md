@@ -4,9 +4,6 @@ description: What it takes to put a Pepa voice satellite in a room — wake word
 template: doc
 sidebar:
   label: Voice Satellite Considerations
-  badge:
-    text: New
-    variant: tip
 draft: false
 ---
 <p>

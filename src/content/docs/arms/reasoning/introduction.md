@@ -6,9 +6,6 @@ lastUpdated: 2026-11-03
 sidebar:
   label: Introduction
   order: 0
-  badge:
-    text: New
-    variant: tip
 draft: false
 ---
 

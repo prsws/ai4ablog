@@ -6,9 +6,6 @@ lastUpdated: 2026-11-05
 tableOfContents: false
 sidebar:
   label: Call for Volunteers
-  badge:
-    text: New
-    variant: tip
 draft: false
 ---
 <span class="a4a-badge ai-assisted">AI Assisted</span>

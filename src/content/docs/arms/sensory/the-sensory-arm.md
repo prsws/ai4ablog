@@ -5,9 +5,6 @@ template: doc
 sidebar:
   label: The Sensory Arm
   order: 0
-  badge:
-    text: Upd
-    variant: caution
 draft: false
 ---
 <span class="a4a-badge ai-generated">AI Generated</span>

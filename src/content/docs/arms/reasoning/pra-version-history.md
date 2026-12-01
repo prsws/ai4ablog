@@ -4,9 +4,6 @@ description: How Pepa's Reasoning Arm evolved — the escalation tier on the Mac
 template: doc
 sidebar:
   label: PRA Version History
-  badge:
-    text: Upd
-    variant: caution
 draft: false
 ---
 <p>

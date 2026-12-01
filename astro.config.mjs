@@ -7,6 +7,7 @@ import starlightPageActions from "starlight-page-actions";
 import starlightBlog from 'starlight-blog';
 import rehypeExternalLinks from 'rehype-external-links';
 import archify from 'astro-archify';
+import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 
 import mdx from '@astrojs/mdx';
@@ -24,7 +25,9 @@ export default defineConfig({
     ],
     integrations: [
         sitemap({ filter: (page) => !page.endsWith('.md') }),
-        archify(),
+        // rendererRoot: local wrapper that swaps Archify's Google Fonts for our
+        // self-hosted IBM Plex Mono — see archify-local/wrap.mjs
+        archify({ rendererRoot: fileURLToPath(new URL('./archify-local/', import.meta.url)) }),
         starlight({
 		    plugins: [
                 starlightBlog({
@@ -94,6 +97,7 @@ export default defineConfig({
                 items: [
                     { label: 'Manifesto', slug: 'general/manifesto' },
                     { label: 'Use Cases', slug: 'general/usecases' },
+                    { label: 'Primer for AI Assistants', slug: 'general/primer-for-ai-assistants' },
                     { label: 'A Holistic View', slug: 'general/holisticview' },
                     { label: 'AI in Medicine and Pepa', slug: 'general/ai-in-medicine-and-pepa' },
                     { label: '5min PowerPoint', slug: 'general/5minpowerpoint' },

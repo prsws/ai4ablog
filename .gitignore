@@ -39,3 +39,6 @@ pnpm-debug.log*
 *.new
 astro.config.mjs.new
 .opencode/
+
+# Scratch output from AI assistants (drafts, check images); not site content
+Claude outputs/

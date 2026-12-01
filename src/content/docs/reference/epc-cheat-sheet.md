@@ -5,9 +5,6 @@ template: doc
 lastUpdated: 2026-10-29
 sidebar:
   label: EPC Cheat Sheet
-  badge:
-    text: New
-    variant: tip
 draft: false
 ---
 
